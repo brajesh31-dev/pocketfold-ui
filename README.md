@@ -20,6 +20,10 @@ Each is a native custom element with its own top-level module, independent engin
 
 Each live gallery card keeps its demo, current value, instructions and source install commands together. Use the standalone examples from the component documentation. The Foldout Stack card contains both folder variants.
 
+## Release and installation
+
+[GitHub v1.0.0 release](https://github.com/brajesh31-dev/pocketfold-ui/releases/tag/v1.0.0) · [Seven install commands](docs/RELEASING.md) · [Starter guide](TEMPLATE.md) · [Live registry](https://brajesh31-dev.github.io/pocketfold-ui/r/registry.json)
+
 ## Run the workbench
 
 ```sh
@@ -40,7 +44,7 @@ Copy the top-level component folder, or use its own package manifest to produce 
 npm pack ./foldout-stack
 ```
 
-The component has one native disclosure button, keyboard and touch activation, explicit pinned state and reduced-motion handling. Public npm is not claimed or published.
+The component has one native disclosure button, keyboard and touch activation, explicit pinned state and reduced-motion handling. Public npm is not published; see the release guide for supported channels.
 
 ## Project layout
 
