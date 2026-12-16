@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Fiber Bend and Folio Balance, interactive 3D instruments with optional audio and an SVG fallback.
+
 - Added Watermark Lift and Carbon Duplex as two live gallery cards. The original three studies are unchanged.
 
 - Replaced Index Drawer and Specimen Loupe with Gatefold Proof and Paper Loom. Both Foldout Stack examples are unchanged.
