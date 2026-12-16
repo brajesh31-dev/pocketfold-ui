@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Added Fiber Bend and Folio Balance, interactive 3D instruments with optional audio and an SVG fallback.
 
