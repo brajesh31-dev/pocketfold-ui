@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/folio-balance",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "description": "Load two paper stocks and find where their weights balance.",
@@ -25,5 +25,10 @@
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/pocketfold-ui.git",
+    "directory": "folio-balance"
   }
 }
