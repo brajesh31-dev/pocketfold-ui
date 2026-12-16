@@ -14,6 +14,8 @@ A light editorial interaction library by **Brajesh Kumar**. [Try the three live 
 
 Each is a native custom element with its own top-level module, independent engine, types, and standalone example. The demos use local generated photos; the components do not need a remote runtime.
 
+Each live gallery card keeps its demo, current value, instructions and source install commands together. Use the standalone examples from the component documentation. The Foldout Stack card contains both folder variants.
+
 ## Run the workbench
 
 ```sh
