@@ -2,9 +2,9 @@
 
 ![Original Pocketfold editorial filing study](assets/folder-study.svg)
 
-A light editorial interaction library by **Brajesh Kumar**. [Try the five live studies](https://brajesh31-dev.github.io/pocketfold-ui/#workbench). **Foldout Stack** is a tactile disclosure where the paper folder stays anchored and the contents fan out.
+A light editorial interaction library by **Brajesh Kumar**. [Try the seven live studies](https://brajesh31-dev.github.io/pocketfold-ui/#workbench). **Foldout Stack** is a tactile disclosure where the paper folder stays anchored and the contents fan out.
 
-## The five components
+## The seven components
 
 | Component | Interaction | Source |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ A light editorial interaction library by **Brajesh Kumar**. [Try the five live s
 | [Paper Loom](paper-loom/demo.html) | Choose which strip goes over at each individual crossing. | [paper-loom/](paper-loom/) |
 | [Watermark Lift](watermark-lift/demo.html) | Move a paper sample into the light to reveal its watermark. | [watermark-lift/](watermark-lift/) |
 | [Carbon Duplex](carbon-duplex/demo.html) | Draw on one sheet and transfer each stroke to a second sheet. | [carbon-duplex/](carbon-duplex/) |
+| [Fiber Bend](fiber-bend/demo.html) | Compress a paper strip between two brass jaws. | [fiber-bend/](fiber-bend/) |
+| [Folio Balance](folio-balance/demo.html) | Add stock to suspended pans and balance the loads. | [folio-balance/](folio-balance/) |
 
 Each is a native custom element with its own top-level module, independent engine, types, and standalone example. The demos use local generated photos; the components do not need a remote runtime.
 
@@ -59,3 +61,7 @@ Run the checks in [the testing guide](docs/TESTING.md). CI verifies the same beh
 
 - [Gatefold Proof](gatefold-proof/README.md): fold two separate wings over a paper proof.
 - [Paper Loom](paper-loom/README.md): edit the over-under order of individual paper crossings.
+
+## Optional instrument sound
+
+The two 3D instruments are muted until the viewer enables sound. They share the on-demand renderer in the gallery, fall back to SVG when necessary, and do not require a separate launch button.
