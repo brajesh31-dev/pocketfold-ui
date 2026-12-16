@@ -17,11 +17,11 @@ try{
  await p.goto(root);
  const g=p.locator('pk-gatefold-proof'),l=p.locator('pk-paper-loom');
  const cards=p.locator('.component-card');
- assert.deepEqual(await cards.locator('h2').allTextContents(),['Foldout Stack','Gatefold Proof','Paper Loom']);
- assert.deepEqual(await cards.locator('.card-heading code').allTextContents(),['<pk-foldout-stack>','<pk-gatefold-proof>','<pk-paper-loom>']);
+ assert.deepEqual(await cards.locator('h2').allTextContents(),['Foldout Stack','Gatefold Proof','Paper Loom','Watermark Lift','Carbon Duplex']);
+ assert.deepEqual(await cards.locator('.card-heading code').allTextContents(),['<pk-foldout-stack>','<pk-gatefold-proof>','<pk-paper-loom>','<pk-watermark-lift>','<pk-carbon-duplex>']);
  assert.equal(await p.locator('#foldout-stack .controls').count(),1);
  assert.equal(await cards.getByRole('link',{name:'Standalone demo',exact:true}).count(),0);
- for(const [i,slug] of ['foldout-stack','gatefold-proof','paper-loom'].entries()){
+ for(const [i,slug] of ['foldout-stack','gatefold-proof','paper-loom','watermark-lift','carbon-duplex'].entries()){
   const card=cards.nth(i);
   assert.equal(await card.getByRole('link',{name:'Docs',exact:true}).getAttribute('href'),slug+'/README.md');
   await card.getByRole('button',{name:'Copy install'}).click();
@@ -30,9 +30,9 @@ try{
   assert((await p.evaluate(()=>window.copiedCardText)).includes('<pk-'+slug+'>'));
  }
  await p.evaluate(()=>window.blockCopy=true);
- await cards.last().getByRole('button',{name:'Copy a prompt'}).click();
- assert(await cards.last().getByRole('textbox',{name:'Text to copy'}).isVisible());
- assert((await cards.last().getByRole('textbox',{name:'Text to copy'}).inputValue()).includes('<pk-paper-loom>'));
+ await cards.nth(2).getByRole('button',{name:'Copy a prompt'}).click();
+ assert(await cards.nth(2).getByRole('textbox',{name:'Text to copy'}).isVisible());
+ assert((await cards.nth(2).getByRole('textbox',{name:'Text to copy'}).inputValue()).includes('<pk-paper-loom>'));
  await p.evaluate(()=>window.blockCopy=false);
  assert.equal(await p.locator('pk-foldout-stack').count(),2);
  assert.equal(await p.locator('pk-index-drawer, pk-specimen-loupe').count(),0);
@@ -75,5 +75,5 @@ try{
  for(const [slug,photos] of [['gatefold-proof',['left','center','right']],['paper-loom',['warp','weft','fiber']]]){
   for(const path of ['demo.html',...photos.map(x=>'images/'+x+'.webp')]) assert((await p.request.get(new URL(slug+'/'+path,home).href)).ok(),slug+'/'+path);
  }
- console.log('Verified the three responsive cards, copy actions and fallback, both Foldout examples, independent gate folds, four-cell weave and phone taps.');
+ console.log('Verified the five responsive cards, copy actions and fallback, both Foldout examples, independent gate folds, four-cell weave and phone taps.');
 }finally{await browser?.close();server?.kill()}
