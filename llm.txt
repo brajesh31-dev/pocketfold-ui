@@ -23,3 +23,8 @@ Use tests and exact browser verification before reporting a result. Public regis
 
 - [Fiber Bend](fiber-bend/README.md): compress a paper strip directly.
 - [Folio Balance](folio-balance/README.md): load suspended pans and compare the readings.
+
+## Distribution
+
+- [Release and install commands](docs/RELEASING.md)
+- [Starter guide](TEMPLATE.md)
