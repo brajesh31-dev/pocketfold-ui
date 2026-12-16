@@ -1,0 +1,55 @@
+name: Release Pocketfold UI
+on:
+  workflow_dispatch:
+    inputs:
+      verified_sha:
+        description: Exact main SHA with passing Quality, CodeQL, security and Pages
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pocketfold-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'brajesh31-dev/pocketfold-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: write
+      packages: write
+      actions: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Check exact hosted gates and public Pages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_SHA: ${{ inputs.verified_sha }}
+        run: |
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$VERIFIED_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+          for f in quality.yml codeql.yml security.yml pages.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$f/runs?head_sha=$VERIFIED_SHA&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=2" --jq length)" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=1" --jq length)" == 0 ]]
+          [[ "$(curl -fsSL "https://brajesh31-dev.github.io/pocketfold-ui/revision.txt?v=$VERIFIED_SHA")" == "$VERIFIED_SHA" ]]
+      - name: Build and test immutable archives locally
+        shell: bash
+        run: bash scripts/pack-release.sh "$RUNNER_TEMP/pocketfold-artifacts" "$GITHUB_SHA"
+      - name: Publish GitHub Packages and GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-release.sh "$RUNNER_TEMP/pocketfold-artifacts" "$GITHUB_SHA"
