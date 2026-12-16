@@ -1,5 +1,10 @@
 import './foldout-stack/index.js';
-const stack=document.querySelector('pk-foldout-stack');
+
+import {photos,notes} from './foldout-stack/demo-data.js';
+
+const stack=document.querySelector('#material-folder'),field=document.querySelector('#field-folder');
+stack.items=photos;field.items=notes;
+stack.setAttribute('scatter','.68');field.setAttribute('scatter','.74');
 const status=document.querySelector('#stack-status'),range=document.querySelector('#scatter'),value=document.querySelector('#spread-value');
 document.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)stack.setAttribute(r.name,r.value)}));
 range.addEventListener('input',()=>{stack.setAttribute('scatter',String(Number(range.value)/100));value.textContent=range.value+'%';});
@@ -10,5 +15,5 @@ document.querySelector('#reset').addEventListener('click',()=>{
   document.querySelector('input[name="'+name+'"][value="'+initial+'"]').checked=true;
   stack.setAttribute(name,initial);
  }
- range.value='56';range.dispatchEvent(new Event('input'));status.textContent='Closed';
+ range.value='68';range.dispatchEvent(new Event('input'));status.textContent='Closed';
 });
