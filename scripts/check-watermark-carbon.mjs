@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {chromium} from 'playwright';
+const port=4597,root=process.env.POCKETFOLD_URL??'http://127.0.0.1:'+port+'/';
+const server=process.env.POCKETFOLD_URL?null:spawn(process.execPath,['scripts/serve.mjs','dist'],{env:{...process.env,PORT:String(port)},stdio:'ignore'});
+let browser;
+try {
+ for(let i=0;;i++){try{if((await fetch(root)).ok)break}catch{}if(i===45)throw Error('Gallery unavailable');await new Promise(r=>setTimeout(r,70))}
+ browser=await chromium.launch({executablePath:process.env.POCKETFOLD_CHROMIUM||undefined});
+ const p=await browser.newPage({viewport:{width:1440,height:970}});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(root);
+ assert.equal(await p.locator('.component-card').count(),5);
+ const slider=p.getByRole('slider',{name:'Move sheet into light'});
+ const watermark=p.locator('pk-watermark-lift');
+ const slide=await slider.boundingBox();assert(slide);
+ await slider.press('End');assert.equal(await watermark.evaluate(el=>el.value),100);
+ assert.match(await p.locator('#watermark-lift-status').innerText(),/watermark visible/);
+ await slider.press('Escape');assert.equal(await watermark.evaluate(el=>el.value),0);
+ const el=p.locator('pk-carbon-duplex'),surface=el.getByRole('group',{name:'Draw on the original'});
+ await surface.scrollIntoViewIfNeeded();const b=await surface.boundingBox();assert(b);
+ await p.mouse.move(b.x+17,b.y+18);await p.mouse.down();await p.mouse.move(b.x+b.width*.62,b.y+b.height*.7,{steps:11});
+ assert.equal(await el.locator('.copy path').count(),1);
+ assert.equal((await el.evaluate(node=>node.value)).length,0);
+ await p.mouse.up();
+ assert.equal((await el.evaluate(node=>node.value)).length,1);
+ assert.equal(await el.locator('.copy path').getAttribute('d'),await el.locator('.editor path').getAttribute('d'));
+ await surface.press('Space');await surface.press('ArrowRight');await surface.press('ArrowDown');await surface.press('Space');
+ assert.equal((await el.evaluate(node=>node.value)).length,2);
+ await surface.press('Space');await surface.press('ArrowLeft');await surface.press('Escape');
+ assert.equal(await el.locator('.copy path').count(),2);
+ await el.getByRole('button',{name:'Undo stroke'}).press('Enter');
+ assert.match(await p.locator('#carbon-duplex-status').innerText(),/1 stroke/);
+ const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ m.on('pageerror',e=>errors.push(e.message));await m.goto(root);
+ const ms=m.getByRole('slider',{name:'Move sheet into light'});
+ await ms.tap({position:{x:Math.max(10,(await ms.boundingBox()).width-8),y:21}});
+ assert((await m.locator('pk-watermark-lift').evaluate(node=>node.value))>=75);
+ const pad=m.getByRole('group',{name:'Draw on the original'});await pad.scrollIntoViewIfNeeded();
+ const mb=await pad.boundingBox(),cdp=await m.context().newCDPSession(m);assert(mb);
+ const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+ await touch('touchStart',mb.x+15,mb.y+15);await touch('touchMove',mb.x+38,mb.y+44);await touch('touchMove',mb.x+49,mb.y+52);await touch('touchEnd',0,0);
+ assert.equal(await m.locator('pk-carbon-duplex').locator('.copy path').count(),1);
+ assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ for(const path of ['watermark-lift/demo.html','watermark-lift/cotton-grain.webp','carbon-duplex/demo.html','carbon-duplex/carbon-stock.webp'])assert((await fetch(new URL(path,root))).ok,path);
+ assert.deepEqual(errors,[]);
+ console.log('Verified watermark slider and reset, real mouse/touch carbon transfer, keyboard drawing, cancel, undo, textures, and five cards.');
+}finally{await browser?.close();server?.kill()}
