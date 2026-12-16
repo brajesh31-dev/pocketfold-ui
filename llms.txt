@@ -18,3 +18,8 @@ Use tests and exact browser verification before reporting a result. Public regis
 
 - [Watermark Lift](watermark-lift/README.md): increase backlight to reveal the maker’s mark.
 - [Carbon Duplex](carbon-duplex/README.md): copy drawn strokes onto a second sheet in real time.
+
+## 3D instruments
+
+- [Fiber Bend](fiber-bend/README.md): compress a paper strip directly.
+- [Folio Balance](folio-balance/README.md): load suspended pans and compare the readings.
