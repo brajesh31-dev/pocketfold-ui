@@ -1,0 +1,27 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocketfold UI · Foldout Stack</title>
+<meta name="description" content="A light-theme, browser-native folder reveal with an independent motion engine, by Brajesh Kumar.">
+<meta name="author" content="Brajesh Kumar"><meta name="theme-color" content="#faf9f3">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css"></head>
+<body><a class="skip" href="#workbench">Skip to interactive workbench</a>
+<header class="bar"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="34" height="34"> Pocketfold UI</a><nav aria-label="Primary"><a href="#workbench">Workbench</a><a href="foldout-stack/README.md">API</a><a href="https://github.com/brajesh31-dev/pocketfold-ui">GitHub ↗</a></nav></header>
+<main>
+<section class="mast" aria-labelledby="demo-heading">
+ <div class="mast-copy"><p class="index">INTERACTION SERIES <span>01 / FIELD INDEX</span></p><h1 id="demo-heading">A folder<br>that unfolds.</h1><p class="lead">The folder stays on the desk. Its contents lift out in a soft stagger, settle into view, then fold away.</p><a class="go" href="#workbench">Try Foldout Stack <span aria-hidden="true">↓</span></a></div>
+ <figure class="cover"><img src="assets/folder-study.svg" alt="Blue, peach, and sage illustrated specimen cards hovering above an ivory folder" width="1200" height="660"><figcaption><span>Fig. 01</span><span>Original vector artwork · The material index</span></figcaption></figure>
+</section>
+<section id="workbench" class="work" aria-labelledby="work-title">
+ <div class="work-head"><div><p class="index">PLAYABLE / 01</p><h2 id="work-title">Foldout Stack</h2></div><p>Hover to preview. Click, tap, or press Enter to pin open. Escape folds it back.</p></div>
+ <div class="board"><div class="window"><div class="winbar"><span>SPECIMEN VIEW</span><span>INTERACTION / PF–01</span></div><pk-foldout-stack title-text="Material studies" description="Shape, spacing and light from the studio index"></pk-foldout-stack></div>
+ <aside class="inspector" aria-label="Workbench controls"><p class="index">DISPLAY SETTINGS</p><h3>Arrange the contents</h3>
+ <fieldset><legend>Piece style</legend><label><input type="radio" name="presentation" value="tiles" checked> Icon cards</label><label><input type="radio" name="presentation" value="chips"> Text chips</label></fieldset>
+ <fieldset><legend>Pointer trigger</legend><label><input type="radio" name="trigger" value="hover" checked> Hover + pin</label><label><input type="radio" name="trigger" value="click"> Click only</label></fieldset>
+ <label class="range">Scatter <output id="spread-value" for="scatter">56%</output><input id="scatter" type="range" min="0" max="100" value="56"></label>
+ <div class="readout"><span id="stack-status" aria-live="polite">Closed</span><button id="reset" type="button">Reset view</button></div><a href="foldout-stack/demo.html">Standalone demo ↗</a></aside></div>
+</section>
+<section class="notes" aria-label="Component notes">
+ <article><small>01 / GEOMETRY</small><h3>A measured spread</h3><p>Cards and chips use measured widths. The same item IDs produce the same placements on reload.</p></article>
+ <article><small>02 / MOTION</small><h3>One soft settle</h3><p>The folder doesn’t move. Items travel independently and can reverse mid-flight. Reduced motion snaps to the final state.</p></article>
+ <article><small>03 / DELIVERY</small><h3>Use only what you need</h3><p>The top-level folder contains the module, motion engine, types and standalone example.</p><a href="foldout-stack/README.md">Component docs ↗</a></article></section>
+</main><footer><span>Pocketfold UI · Brajesh Kumar</span><a href="LICENSE">MIT</a><a href="llm.txt">LLM notes</a></footer><script type="module" src="workbench.js"></script></body></html>
