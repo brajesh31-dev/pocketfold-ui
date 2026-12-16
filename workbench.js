@@ -1,5 +1,5 @@
 import './foldout-stack/index.js?edition=photo-02';
-import './gatefold-proof/index.js?edition=studio-05';
+import './gatefold-proof/index.js?edition=cards-01';
 import './paper-loom/index.js?edition=studio-05';
 
 import {photos,notes} from './foldout-stack/demo-data.js?edition=photo-02';
@@ -19,3 +19,37 @@ document.querySelector('#reset').addEventListener('click',()=>{
  }
  range.value='68';range.dispatchEvent(new Event('input'));status.textContent='Closed';
 });
+
+const labelFolder=({pinned,open})=>pinned?'Pinned open':open?'Previewing':'Closed';
+field.addEventListener('foldoutstackchange',({detail})=>{
+ document.querySelector('#field-status').textContent=labelFolder(detail);
+});
+document.querySelector('pk-gatefold-proof').addEventListener('gatefoldchange',({detail:{left,right}})=>{
+ document.querySelector('#gatefold-status').textContent=left&&right?'Cover closed':left?'Left wing folded':right?'Right wing folded':'Flat sheet';
+});
+document.querySelector('pk-paper-loom').addEventListener('paperloomchange',({detail:{value}})=>{
+ const count=value.filter((vertical,i)=>vertical!==((Math.floor(i/4)+i%4)%2===0)).length;
+ document.querySelector('#loom-status').textContent=count?count+' '+(count===1?'crossing':'crossings')+' changed':'Plain weave';
+});
+const componentPrompts={
+ 'foldout-stack':'Keep the folder anchored as its contents fan out. Support hover preview, click/tap to pin, keyboard activation, Escape to close, and reduced motion.',
+ 'gatefold-proof':'Make the two paper wings directly clickable and independently foldable. Support keyboard, touch, Escape to lay the proof flat, and reduced motion.',
+ 'paper-loom':'Let users change individual over-under crossings without resetting others. Support arrow-key navigation, touch, a reset action, and reduced motion.'
+};
+for(const card of document.querySelectorAll('.component-card')){
+ const feedback=card.querySelector('.copy-feedback'),fallback=card.querySelector('.copy-fallback');
+ card.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+  const slug=card.id;
+  const install='git clone https://github.com/brajesh31-dev/pocketfold-ui.git\nnpm install ./pocketfold-ui/'+slug;
+  const prompt='Integrate the Pocketfold UI <pk-'+slug+'> element without changing its internal behavior. Use the source and API notes at https://github.com/brajesh31-dev/pocketfold-ui/tree/main/'+slug+'. '+componentPrompts[slug];
+  const content=button.dataset.copy==='install'?install:prompt;
+  fallback.hidden=true;
+  try{
+   await navigator.clipboard.writeText(content);
+   feedback.textContent=button.dataset.copy==='install'?'Source install commands copied.':'Prompt copied.';
+  }catch{
+   fallback.hidden=false;fallback.value=content;fallback.focus();fallback.select();
+   feedback.textContent='Clipboard unavailable. Copy the selected text.';
+  }
+ }));
+}
