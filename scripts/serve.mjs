@@ -6,7 +6,7 @@ const root = resolve(process.argv[2] ?? '.');
 const port = Number(process.env.PORT ?? 4177);
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.mjs':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.md':'text/plain; charset=utf-8',
-  '.txt':'text/plain; charset=utf-8', '.xml':'application/xml', '.json':'application/json', '.webp':'image/webp' };
+  '.txt':'text/plain; charset=utf-8', '.xml':'application/xml', '.json':'application/json', '.webp':'image/webp', '.wav':'audio/wav' };
 
 createServer(async (request, response) => {
   try {
