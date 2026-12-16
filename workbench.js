@@ -1,4 +1,6 @@
 import './foldout-stack/index.js?edition=photo-02';
+import './index-drawer/index.js?edition=studio-03';
+import './specimen-loupe/index.js?edition=studio-03';
 
 import {photos,notes} from './foldout-stack/demo-data.js?edition=photo-02';
 
