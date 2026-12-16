@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/fiber-bend",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Compress a paper strip between two brass jaws and watch its curve develop.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./engine": "./engine.mjs"
+  },
+  "files": [
+    "assets",
+    "bench-renderer.js",
+    "engine.mjs",
+    "index.js",
+    "index.d.ts",
+    "view.js",
+    "runtime.js",
+    "README.md",
+    "LICENSE",
+    "THREE-LICENSE.txt"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
