@@ -13,3 +13,8 @@ Use tests and exact browser verification before reporting a result. Public regis
 
 - [Gatefold Proof](gatefold-proof/README.md): fold two separate wings over a paper proof.
 - [Paper Loom](paper-loom/README.md): edit the over-under order of individual paper crossings.
+
+## Additional paper studies
+
+- [Watermark Lift](watermark-lift/README.md): increase backlight to reveal the maker’s mark.
+- [Carbon Duplex](carbon-duplex/README.md): copy drawn strokes onto a second sheet in real time.
