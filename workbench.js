@@ -1,3 +1,5 @@
+import './fiber-bend/index.js';
+import './folio-balance/index.js';
 import './watermark-lift/index.js?edition=cards-02';
 import './carbon-duplex/index.js?edition=cards-02';
 import './foldout-stack/index.js?edition=photo-02';
@@ -40,7 +42,22 @@ document.querySelector('pk-carbon-duplex').addEventListener('carbonduplexchange'
  const n=detail.value.length;
  document.querySelector('#carbon-duplex-status').textContent=n?n+' '+(n===1?'stroke':'strokes')+' transferred':'Blank sheet';
 });
+const instruments=[document.querySelector('pk-fiber-bend'),document.querySelector('pk-folio-balance')];
+const switchButton=document.querySelector('#bench-sound');
+switchButton.addEventListener('click',()=>{
+ const enabled=switchButton.getAttribute('aria-pressed')!=='true';
+ switchButton.setAttribute('aria-pressed',String(enabled));switchButton.textContent=enabled?'Sound on':'Sound off';
+ for(const instrument of instruments)instrument.toggleAttribute('sound',enabled);
+});
+instruments[0].addEventListener('fiberbendchange',({detail:{value}})=>{
+ document.querySelector('#fiber-bend-status').textContent=value+' mm · '+(value<2?'strip flat':value<18?'gentle bow':'full bow');
+});
+instruments[1].addEventListener('foliobalancechange',({detail:{left,right,balanced}})=>{
+ document.querySelector('#folio-balance-status').textContent=left+' g left · '+right+' g right'+(balanced?' · balanced':'');
+});
 const componentPrompts={
+ 'fiber-bend':'Support direct dragging, keyboard compression, and spring return. Keep the reduced-motion and no-WebGL paths usable. Play the optional material sounds only after a user opts in.',
+ 'folio-balance':'Let users tap either suspended pan to change the load, keep both readings visible, and report balance. Support keyboard, reduced motion, and optional sound.',
  'watermark-lift':'Use the native slider to bring the sheet into the light and reveal its watermark. Preserve keyboard and touch support.',
  'carbon-duplex':'Transfer every mark on the original directly to the carbon sheet. Keep pointer input, keyboard drawing, and undo.' ,
  'foldout-stack':'Keep the folder anchored as its contents fan out. Support hover preview, click/tap to pin, keyboard activation, Escape to close, and reduced motion.',
