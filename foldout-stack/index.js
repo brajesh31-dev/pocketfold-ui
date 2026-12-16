@@ -1,5 +1,5 @@
 /** @license MIT - Copyright (c) 2026 Brajesh Kumar */
-import {arrangeStack,peekPose,phaseAt,samplePose} from './engine.mjs';
+import {arrangeStack,peekPose,phaseAt,samplePose} from './engine.mjs?edition=photo-02';
 
 const defaultItems=[
   {id:'negative-space',label:'Negative space',motif:'orbit',tone:'ice'},
