@@ -16,10 +16,11 @@ test('Balance uses the two stock masses and steadily settles',()=>{
  assert(Math.abs(a[0]-tilt([3,1]))<.15);
 });
 
-test('Both instrument bundles stay identical and use guarded Web Crypto randomness',async()=>{
+test('Both instrument bundles stay identical and separate visual sampling from object identifiers',async()=>{
  const {readFile}=await import('node:fs/promises');
  const modules=await Promise.all(['../fiber-bend/bench-renderer.js','../folio-balance/bench-renderer.js'].map(p=>readFile(new URL(p,import.meta.url),'utf8')));
  assert.equal(modules[0],modules[1]);
  assert(!modules[0].includes('Math.random('));
- assert(modules[0].includes('crypto.getRandomValues'));
+ assert(modules[0].includes('crypto.randomUUID'));
+ assert(!modules[0].includes('crypto.getRandomValues'));
 });
