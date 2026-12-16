@@ -2,15 +2,17 @@
 
 ![Original Pocketfold editorial filing study](assets/folder-study.svg)
 
-A light editorial interaction library by **Brajesh Kumar**. [Try the three live studies](https://brajesh31-dev.github.io/pocketfold-ui/#workbench). **Foldout Stack** is a tactile disclosure where the paper folder stays anchored and the contents fan out.
+A light editorial interaction library by **Brajesh Kumar**. [Try the five live studies](https://brajesh31-dev.github.io/pocketfold-ui/#workbench). **Foldout Stack** is a tactile disclosure where the paper folder stays anchored and the contents fan out.
 
-## The three components
+## The five components
 
 | Component | Interaction | Source |
 | --- | --- | --- |
 | [Foldout Stack](https://brajesh31-dev.github.io/pocketfold-ui/#workbench) | Open a folder and let six photographic prints fan out from its tab. | [foldout-stack/](foldout-stack/) |
 | [Gatefold Proof](gatefold-proof/demo.html) | Fold the two wings of a photographed paper proof independently. | [gatefold-proof/](gatefold-proof/) |
 | [Paper Loom](paper-loom/demo.html) | Choose which strip goes over at each individual crossing. | [paper-loom/](paper-loom/) |
+| [Watermark Lift](watermark-lift/demo.html) | Move a paper sample into the light to reveal its watermark. | [watermark-lift/](watermark-lift/) |
+| [Carbon Duplex](carbon-duplex/demo.html) | Draw on one sheet and transfer each stroke to a second sheet. | [carbon-duplex/](carbon-duplex/) |
 
 Each is a native custom element with its own top-level module, independent engine, types, and standalone example. The demos use local generated photos; the components do not need a remote runtime.
 
