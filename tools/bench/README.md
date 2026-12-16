@@ -6,4 +6,4 @@ Regenerate in an isolated authoring checkout with those tool versions installed,
 
 The geometry and lighting were designed for this archive. The material rasters are original generated cotton-paper and brushed-brass texture crops. The short audio files were synthesized for paper deformation, a moving jaw, and scale contact; no third-party clips were used.
 
-The build converts Three's rendering/random-identifier draws to Web Crypto. This is a source transform, not a scan exclusion; both generated browser modules remain covered by CodeQL.
+The renderer uses browser UUIDs as internal object keys, with a module-local counter fallback when browser UUIDs are unavailable. Non-security visual sampling is deterministic and kept separate from the ID path. No renderer values are used as credentials. The transform does not exclude either module from CodeQL.
