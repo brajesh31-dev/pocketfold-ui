@@ -1,0 +1,10 @@
+# Pocketfold UI
+Browser-native editorial controls by Brajesh Kumar. This repository has one component.
+- index.html, studio.css, workbench.js: playable component workbench.
+- foldout-stack/index.js: pk-foldout-stack, event policy and semantic disclosure.
+- foldout-stack/engine.mjs: deterministic packing, peek geometry and reversible motion sampling.
+- foldout-stack/index.d.ts: host types.
+- docs/: architecture, accessibility, integration and verification.
+- assets/: original SVG cover artwork and mark.
+
+Use tests and exact browser verification before reporting a result. Public registry publication is not implied by a package manifest.
