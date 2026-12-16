@@ -1,0 +1,25 @@
+{
+  "name": "@brajesh31-dev/carbon-duplex",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Draw on the top sheet and watch a blue carbon duplicate appear in sync.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./engine": "./engine.mjs"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "engine.mjs",
+    "carbon-stock.webp",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
