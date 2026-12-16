@@ -1,6 +1,6 @@
-import './foldout-stack/index.js';
+import './foldout-stack/index.js?edition=photo-02';
 
-import {photos,notes} from './foldout-stack/demo-data.js';
+import {photos,notes} from './foldout-stack/demo-data.js?edition=photo-02';
 
 const stack=document.querySelector('#material-folder'),field=document.querySelector('#field-folder');
 stack.items=photos;field.items=notes;
