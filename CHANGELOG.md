@@ -1,5 +1,11 @@
 # Changelog
 
+## Studio Index additions
+
+- Added exactly two independent controls: Index Drawer and Specimen Loupe.
+- Added original archive contact-sheet and glazed ceramic detail artwork.
+- Kept Foldout Stack, the established light presentation, and local-only package verification.
+
 ## Current source refinement
 
 - Replaced the grid workbench with a paired folder study, two-tier fan and natural light typography.
