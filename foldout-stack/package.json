@@ -1,11 +1,29 @@
 {
   "name": "@brajesh31-dev/foldout-stack",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "An accessible paper folder disclosure with a deterministic motion engine",
   "license": "MIT",
   "type": "module",
-  "exports": {".": {"types":"./index.d.ts","import":"./index.js"},"./engine":"./engine.mjs"},
-  "files": ["index.js","engine.mjs","index.d.ts","README.md","LICENSE"],
-  "repository": {"type":"git","url":"git+https://github.com/brajesh31-dev/pocketfold-ui.git","directory":"foldout-stack"},
-  "publishConfig": {"registry":"https://npm.pkg.github.com"}
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./engine": "./engine.mjs"
+  },
+  "files": [
+    "index.js",
+    "engine.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/pocketfold-ui.git",
+    "directory": "foldout-stack"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
 }
