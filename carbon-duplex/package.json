@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/carbon-duplex",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "description": "Draw on the top sheet and watch a blue carbon duplicate appear in sync.",
@@ -21,5 +21,10 @@
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/pocketfold-ui.git",
+    "directory": "carbon-duplex"
   }
 }
