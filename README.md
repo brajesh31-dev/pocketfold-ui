@@ -2,7 +2,7 @@
 
 ![Original Pocketfold editorial filing study](assets/folder-study.svg)
 
-A light editorial interaction library by **Brajesh Kumar**. **Foldout Stack** is the first component: a tactile disclosure where the paper folder stays anchored and the contents fan out.
+A light editorial interaction library by **Brajesh Kumar**. [Try the two live folders](https://brajesh31-dev.github.io/pocketfold-ui/#workbench). **Foldout Stack** is the first component: a tactile disclosure where the paper folder stays anchored and the contents fan out.
 
 ## Run the workbench
 
@@ -32,7 +32,7 @@ The component has one native disclosure button, keyboard and touch activation, e
 | Path | Purpose |
 | --- | --- |
 | [foldout-stack/](foldout-stack/) | Top-level component folder with module, engine, types, package manifest, MIT and standalone demo. |
-| [assets/](assets/) | Original SVG cover artwork and mark. |
+| [assets/](assets/) | Local generated material photography, SVG cover art and mark. |
 | [Architecture](docs/ARCHITECTURE.md) | Hover versus pin state, layered scene and reverse motion. |
 | [Accessibility](docs/ACCESSIBILITY.md) | Keyboard contract, semantics, focus and reduced motion. |
 | [Testing](docs/TESTING.md) | Checks and release boundaries. |
