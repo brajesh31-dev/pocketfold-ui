@@ -12,7 +12,7 @@ try{
  const desktop=await browser.newPage({viewport:{width:1280,height:920}});
  const errors=[];desktop.on('pageerror',e=>errors.push(e.message));
  assert((await desktop.goto(root))?.ok());
- const stack=desktop.locator('pk-foldout-stack'),folder=stack.getByRole('button',{name:/Material studies/});
+ const stack=desktop.locator('#material-folder'),folder=stack.getByRole('button',{name:/Material studies/});
  await folder.waitFor();const anchor=()=>folder.evaluate(e=>e.getBoundingClientRect().y-e.closest('.scene').getBoundingClientRect().y);
  const before=await anchor();
  assert.equal(await folder.getAttribute('aria-expanded'),'false');
@@ -24,6 +24,7 @@ try{
  assert(await folder.evaluate(e=>e===e.getRootNode().activeElement));
  await folder.press('Enter');assert.equal(await folder.getAttribute('aria-expanded'),'true');
  await folder.press('Space');assert.equal(await folder.getAttribute('aria-expanded'),'false');
+ await desktop.getByText('Interaction settings',{exact:true}).click();
  await desktop.getByRole('radio',{name:'Text chips'}).check();
  await desktop.getByRole('radio',{name:'Click only'}).check();
  await folder.hover();assert.equal(await folder.getAttribute('aria-expanded'),'false');
