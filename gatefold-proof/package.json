@@ -1,0 +1,25 @@
+{
+  "name": "@brajesh31-dev/gatefold-proof",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Fold either wing over the middle panel, or close both to bring the two halves of the cover together.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./engine": "./engine.mjs"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "engine.mjs",
+    "images",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
