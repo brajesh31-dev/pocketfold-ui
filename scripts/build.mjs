@@ -9,3 +9,4 @@ for(const name of ['index.html','studio.css','workbench.js','assets','foldout-st
 }
 await writeFile(new URL('revision.txt',out),revision+'\n');
 await writeFile(new URL('.nojekyll',out),'');
+await import('./registry.mjs');
