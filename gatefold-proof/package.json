@@ -1,6 +1,6 @@
 {
   "name": "@brajesh31-dev/gatefold-proof",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "description": "Fold either wing over the middle panel, or close both to bring the two halves of the cover together.",
@@ -21,5 +21,10 @@
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/pocketfold-ui.git",
+    "directory": "gatefold-proof"
   }
 }
