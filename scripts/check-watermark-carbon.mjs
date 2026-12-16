@@ -10,7 +10,7 @@ try {
  const p=await browser.newPage({viewport:{width:1440,height:970}});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(root);
- assert.equal(await p.locator('.component-card').count(),5);
+ assert.equal(await p.locator('.component-card').count(),7);
  const slider=p.getByRole('slider',{name:'Move sheet into light'});
  const watermark=p.locator('pk-watermark-lift');
  const slide=await slider.boundingBox();assert(slide);
@@ -44,5 +44,5 @@ try {
  assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  for(const path of ['watermark-lift/demo.html','watermark-lift/cotton-grain.webp','carbon-duplex/demo.html','carbon-duplex/carbon-stock.webp'])assert((await fetch(new URL(path,root))).ok,path);
  assert.deepEqual(errors,[]);
- console.log('Verified watermark slider and reset, real mouse/touch carbon transfer, keyboard drawing, cancel, undo, textures, and five cards.');
+ console.log('Verified watermark slider and reset, real mouse/touch carbon transfer, keyboard drawing, cancel, undo, textures, and seven cards.');
 }finally{await browser?.close();server?.kill()}
