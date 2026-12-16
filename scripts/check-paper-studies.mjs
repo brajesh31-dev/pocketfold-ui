@@ -17,11 +17,11 @@ try{
  await p.goto(root);
  const g=p.locator('pk-gatefold-proof'),l=p.locator('pk-paper-loom');
  const cards=p.locator('.component-card');
- assert.deepEqual(await cards.locator('h2').allTextContents(),['Foldout Stack','Gatefold Proof','Paper Loom','Watermark Lift','Carbon Duplex']);
- assert.deepEqual(await cards.locator('.card-heading code').allTextContents(),['<pk-foldout-stack>','<pk-gatefold-proof>','<pk-paper-loom>','<pk-watermark-lift>','<pk-carbon-duplex>']);
+ assert.deepEqual(await cards.locator('h2').allTextContents(),['Foldout Stack','Gatefold Proof','Paper Loom','Watermark Lift','Carbon Duplex','Fiber Bend','Folio Balance']);
+ assert.deepEqual(await cards.locator('.card-heading code').allTextContents(),['<pk-foldout-stack>','<pk-gatefold-proof>','<pk-paper-loom>','<pk-watermark-lift>','<pk-carbon-duplex>','<pk-fiber-bend>','<pk-folio-balance>']);
  assert.equal(await p.locator('#foldout-stack .controls').count(),1);
  assert.equal(await cards.getByRole('link',{name:'Standalone demo',exact:true}).count(),0);
- for(const [i,slug] of ['foldout-stack','gatefold-proof','paper-loom','watermark-lift','carbon-duplex'].entries()){
+ for(const [i,slug] of ['foldout-stack','gatefold-proof','paper-loom','watermark-lift','carbon-duplex','fiber-bend','folio-balance'].entries()){
   const card=cards.nth(i);
   assert.equal(await card.getByRole('link',{name:'Docs',exact:true}).getAttribute('href'),slug+'/README.md');
   await card.getByRole('button',{name:'Copy install'}).click();
@@ -75,5 +75,5 @@ try{
  for(const [slug,photos] of [['gatefold-proof',['left','center','right']],['paper-loom',['warp','weft','fiber']]]){
   for(const path of ['demo.html',...photos.map(x=>'images/'+x+'.webp')]) assert((await p.request.get(new URL(slug+'/'+path,home).href)).ok(),slug+'/'+path);
  }
- console.log('Verified the five responsive cards, copy actions and fallback, both Foldout examples, independent gate folds, four-cell weave and phone taps.');
+ console.log('Verified the seven responsive cards, copy actions and fallback, both Foldout examples, independent gate folds, four-cell weave and phone taps.');
 }finally{await browser?.close();server?.kill()}
