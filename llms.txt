@@ -4,9 +4,12 @@ Browser-native editorial controls by Brajesh Kumar. This repository has exactly 
 - foldout-stack/index.js: pk-foldout-stack, event policy and semantic disclosure.
 - foldout-stack/engine.mjs: deterministic packing, peek geometry and reversible motion sampling.
 - foldout-stack/index.d.ts: host types.
-- index-drawer/: drawer element, separate motion engine, declarations and standalone demo.
-- specimen-loupe/: photo inspection element, separate geometry engine, declarations and standalone demo.
 - docs/: architecture, accessibility, integration and verification.
 - assets/: original SVG cover artwork and mark.
 
 Use tests and exact browser verification before reporting a result. Public registry publication is not implied by a package manifest.
+
+## Paper studies
+
+- [Gatefold Proof](gatefold-proof/README.md): fold two separate wings over a paper proof.
+- [Paper Loom](paper-loom/README.md): edit the over-under order of individual paper crossings.
