@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const rootDocs=(await readdir(root)).filter(f=>f.endsWith('.md'));
 const guideDocs=(await readdir(resolve(root,'docs'))).filter(f=>f.endsWith('.md')).map(f=>'docs/'+f);
-const componentDocs=["foldout-stack/README.md"];
+const componentDocs=["foldout-stack/README.md","index-drawer/README.md","specimen-loupe/README.md"];
 const sources=[...rootDocs,...guideDocs,...componentDocs,'.github/pull_request_template.md'];
 const errors=[];
 let traversed=0;
