@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "components": [
+    {"slug":"foldout-stack","title":"Foldout Stack","class":"FoldoutStack"},
+    {"slug":"gatefold-proof","title":"Gatefold Proof","class":"GatefoldProof"},
+    {"slug":"paper-loom","title":"Paper Loom","class":"PaperLoom"},
+    {"slug":"watermark-lift","title":"Watermark Lift","class":"WatermarkLift"},
+    {"slug":"carbon-duplex","title":"Carbon Duplex","class":"CarbonDuplex"},
+    {"slug":"fiber-bend","title":"Fiber Bend","class":"FiberBend"},
+    {"slug":"folio-balance","title":"Folio Balance","class":"FolioBalance"}
+  ]
+}
