@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Replaced Index Drawer and Specimen Loupe with Gatefold Proof and Paper Loom. Both Foldout Stack examples are unchanged.
+
 ## Studio Index additions
 
 - Added exactly two independent controls: Index Drawer and Specimen Loupe.
