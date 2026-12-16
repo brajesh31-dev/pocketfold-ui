@@ -1,15 +1,15 @@
 <!doctype html><html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocketfold UI · The Studio Index</title>
-<meta name="description" content="Three tactile archive interactions in a light editorial layout: Foldout Stack, Index Drawer, and Specimen Loupe by Brajesh Kumar.">
+<meta name="description" content="Three tactile archive interactions in a light editorial layout: Foldout Stack, Gatefold Proof, and Paper Loom by Brajesh Kumar.">
 <meta name="author" content="Brajesh Kumar"><meta name="theme-color" content="#f6f4ee">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css?edition=studio-03"></head>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css?edition=studio-05"></head>
 <body><a class="skip" href="#workbench">Skip to the folders</a>
 <header class="header"><a class="wordmark" href="./">Pocketfold</a><nav aria-label="Primary"><a href="#workbench">Studies</a><a href="#notes">Notes</a><a href="https://github.com/brajesh31-dev/pocketfold-ui">Source</a></nav></header>
 <main>
 <section class="intro" aria-labelledby="page-title">
   <div><p class="folio">Motion studies / No. 01–03</p><h1 id="page-title">The studio<br>index.</h1></div>
-  <div class="intro-copy"><p>Three tactile studies for a small material archive.</p><p>Open a folder, pull a catalog drawer, or move a loupe over a specimen.</p></div>
+  <div class="intro-copy"><p>Three tactile studies for a small material archive.</p><p>Open a folder, fold a paper proof, or weave a material sample.</p></div>
 </section>
 <section id="workbench" class="exhibit" aria-label="Foldout Stack live examples">
  <figure class="study photo-study">
@@ -21,28 +21,19 @@
    <figcaption><span>02 / Notes folder</span><span>Text chips</span></figcaption>
  </figure>
 </section>
-<section class="motion-study motion-study-drawer" id="index-drawer" aria-labelledby="drawer-heading">
- <div class="study-text">
-  <p class="folio">02 / Catalog storage</p>
-  <h2 id="drawer-heading">Index Drawer.</h2>
-  <p>Pull the brass tab to see the cards emerge in order. Use the same handle to open or close the drawer without dragging.</p>
-  <a class="study-link" href="index-drawer/demo.html">Standalone drawer demo</a>
- </div>
- <figure class="module-stage drawer-stage">
-  <pk-index-drawer id="material-drawer" image-src="assets/drawer-samples.webp"></pk-index-drawer>
-  <figcaption><span>Pull and settle</span><span>Six archive samples</span></figcaption>
- </figure>
-</section>
-<section class="motion-study motion-study-loupe" id="specimen-loupe" aria-labelledby="loupe-heading">
- <figure class="module-stage loupe-stage">
-  <pk-specimen-loupe id="material-loupe" src="assets/loupe-specimen.webp" alt="Cobalt-glazed terracotta shard on pale textured paper"></pk-specimen-loupe>
-  <figcaption><span>Inspect and reposition</span><span>Glazed ceramic sample</span></figcaption>
- </figure>
- <div class="study-text">
-  <p class="folio">03 / Surface inspection</p>
-  <h2 id="loupe-heading">Specimen Loupe.</h2>
-  <p>Move the lens over the ceramic to see the unglazed edge and tiny cracks in the cobalt glaze. Use the keyboard to move the lens without a pointer.</p>
-  <a class="study-link" href="specimen-loupe/demo.html">Standalone loupe demo</a>
+<section class="paper-studies" aria-labelledby="paper-title">
+ <header class="paper-heading"><p class="folio">The studio index / Paper studies</p><h2 id="paper-title">After the folder opens.</h2></header>
+ <div class="paper-pair">
+  <figure class="study" id="gatefold-proof">
+   <pk-gatefold-proof></pk-gatefold-proof>
+   <figcaption><span>02 / Gatefold Proof</span><a href="gatefold-proof/demo.html">Standalone demo</a></figcaption>
+   <p class="paper-note">Fold either wing of the sheet. Close both to see the two halves meet as the cover.</p>
+  </figure>
+  <figure class="study" id="paper-loom">
+   <pk-paper-loom></pk-paper-loom>
+   <figcaption><span>03 / Paper Loom</span><a href="paper-loom/demo.html">Standalone demo</a></figcaption>
+   <p class="paper-note">Change which strip passes over at each crossing. The woven sample stays visible while you work.</p>
+  </figure>
  </div>
 </section>
 <section class="notes" id="notes" aria-labelledby="notes-title">
@@ -60,5 +51,5 @@
 </section>
 </main>
 <footer><span>Pocketfold UI · Brajesh Kumar</span><a href="foldout-stack/README.md">Component API</a><a href="LICENSE">MIT</a><a href="llm.txt">LLM notes</a></footer>
-<script type="module" src="workbench.js?edition=studio-03"></script>
+<script type="module" src="workbench.js?edition=studio-05"></script>
 </body></html>
