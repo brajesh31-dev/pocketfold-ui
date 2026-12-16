@@ -8,54 +8,66 @@ export function seededUnit(key) {
   return (hash>>>0)/4294967296;
 }
 
-export function arrangeStack(items,width,height,scatter=.5) {
-  const padding=14,gap=11;
-  const available=Math.max(1,width-2*padding);
+export function arrangeStack(items,width,height,scatter=.55) {
+  const edge=14,gap=12,rowGap=7;
+  const available=Math.max(1,width-edge*2);
+  const amount=clamp(valid(scatter,.55),0,1);
+  const visualItems=items.map(({id,width:w,height:h},index)=>{
+    const span=Math.max(1,(items.length-1)/2);
+    const relative=(index-(items.length-1)/2)/span;
+    const degrees=relative*(5+amount*9)+(seededUnit(id+':turn')-.5)*4*amount;
+    const radians=Math.abs(degrees*Math.PI/180);
+    const rotatedW=w*Math.cos(radians)+h*Math.sin(radians);
+    const rotatedH=h*Math.cos(radians)+w*Math.sin(radians);
+    return {id,index,degrees,slot:Math.min(available,Math.ceil(rotatedW)+8),extent:Math.ceil(rotatedH)};
+  });
   const rows=[];
   let row={items:[],width:0,height:0};
-  const amount=clamp(valid(scatter,.5),0,1);
-  const prepared=items.map(({id,width:w,height:h},index)=>{
-    const degrees=(seededUnit(id+':turn')-.5)*16*amount;
-    const inset=Math.ceil(Math.max(w,h)*Math.abs(Math.sin(degrees*Math.PI/180))/2)+3;
-    return {id,index,degrees,w,h,slot:Math.min(available,w+2*inset),extent:h+2*inset};
-  });
-  for(const item of prepared) {
+  // Do not turn the fan into a desktop strip. Tiles form two nested tiers;
+  // long chips still wrap based on their real measured widths.
+  const cap=visualItems.length>=5?Math.ceil(visualItems.length/2):visualItems.length;
+  for(const item of visualItems){
     const extra=row.items.length?gap:0;
-    if(row.items.length&&row.width+extra+item.slot>available){rows.push(row);row={items:[],width:0,height:0};}
+    if(row.items.length&&(row.items.length>=cap||row.width+extra+item.slot>available)){
+      rows.push(row);row={items:[],width:0,height:0};
+    }
     row.width+=item.slot+(row.items.length?gap:0);
     row.height=Math.max(row.height,item.extent);
     row.items.push(item);
   }
   if(row.items.length)rows.push(row);
-  const desired=rows.reduce((sum,r)=>sum+r.height,0)+Math.max(0,rows.length-1)*gap;
-  // Expanded rows sit above the folder. Small containers grow through minStageHeight.
-  const minStageHeight=Math.max(390,desired+208);
+  const curve=10+Math.round(amount*8);
+  const extent=rows.reduce((sum,r)=>sum+r.height+curve,0)+Math.max(0,rows.length-1)*rowGap;
+  const minStageHeight=Math.max(355,extent+160);
   const stageHeight=Math.max(height,minStageHeight);
-  const floor=stageHeight-152;
-  let top=Math.max(12,(floor-desired)*.46);
+  const mouth=stageHeight-132;
+  let top=Math.max(12,mouth-extent-8);
   const positions=[];
-  for(const r of rows) {
-    const slack=available-r.width;
-    const sway=(seededUnit(r.items[0].id+':row')-.5)*Math.min(24,slack)*amount;
-    let left=padding+slack*.5+sway;
-    for(const item of r.items) {
+  rows.forEach((r,tier)=>{
+    const slack=Math.max(0,available-r.width);
+    const sway=(tier%2===0?-1:1)*Math.min(slack*.2,18)*amount;
+    let left=edge+slack/2+sway;
+    r.items.forEach((item,j)=>{
+      const rel=r.items.length===1?0:2*j/(r.items.length-1)-1;
+      const uneven=(seededUnit(item.id+':rise')-.5)*3*amount;
       const x=left+item.slot/2;
-      const y=top+r.height/2;
-      positions[item.index]={x,y,rotation:item.degrees,row:rows.indexOf(r)};
+      const y=top+r.height/2+Math.max(0,Math.min(curve,curve*rel*rel+uneven));
+      positions[item.index]={x,y,rotation:item.degrees,row:tier};
       left+=item.slot+gap;
-    }
-    top+=r.height+gap;
-  }
+    });
+    top+=r.height+curve+rowGap;
+  });
   return {positions,minStageHeight};
 }
 
 export function peekPose(index,count,width,height) {
   const offset=index-(count-1)/2;
+  const uneven=(seededUnit(index+':peek')-.5)*9;
   return {
-    x:width/2+offset*Math.min(24,Math.max(9,width/17)),
-    y:height-132+Math.abs(offset)*1.7,
-    rotation:offset*5,
-    scale:.76,
+    x:width/2+offset*Math.min(35,Math.max(13,width/11)),
+    y:height-113+Math.abs(offset)*2+uneven,
+    rotation:offset*8,
+    scale:.84,
     opacity:1
   };
 }
