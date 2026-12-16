@@ -9,8 +9,8 @@ A light editorial interaction library by **Brajesh Kumar**. [Try the three live 
 | Component | Interaction | Source |
 | --- | --- | --- |
 | [Foldout Stack](https://brajesh31-dev.github.io/pocketfold-ui/#workbench) | Open a folder and let six photographic prints fan out from its tab. | [foldout-stack/](foldout-stack/) |
-| [Index Drawer](https://brajesh31-dev.github.io/pocketfold-ui/#index-drawer) | Pull a physical handle to reveal an ordered set of specimen cards. | [index-drawer/](index-drawer/) |
-| [Specimen Loupe](https://brajesh31-dev.github.io/pocketfold-ui/#specimen-loupe) | Move a magnifier over a ceramic shard and inspect its surface. | [specimen-loupe/](specimen-loupe/) |
+| [Gatefold Proof](gatefold-proof/demo.html) | Fold the two wings of a photographed paper proof independently. | [gatefold-proof/](gatefold-proof/) |
+| [Paper Loom](paper-loom/demo.html) | Choose which strip goes over at each individual crossing. | [paper-loom/](paper-loom/) |
 
 Each is a native custom element with its own top-level module, independent engine, types, and standalone example. The demos use local generated photos; the components do not need a remote runtime.
 
@@ -27,7 +27,6 @@ Open the loopback address printed by the server. Switch between illustration til
 
 ## Use a component
 
-API guides: [Foldout Stack](foldout-stack/README.md) · [Index Drawer](index-drawer/README.md) · [Specimen Loupe](specimen-loupe/README.md).
 
 Copy the top-level component folder, or use its own package manifest to produce a local tarball. The source module and motion engine must stay together:
 
@@ -51,3 +50,8 @@ The component has one native disclosure button, keyboard and touch activation, e
 ## Verification
 
 Run the checks in [the testing guide](docs/TESTING.md). CI verifies the same behavior in Chromium, including a phone-width touch session. See [MIT](LICENSE) for licensing and [Security](SECURITY.md) for responsible reporting.
+
+## Paper studies
+
+- [Gatefold Proof](gatefold-proof/README.md): fold two separate wings over a paper proof.
+- [Paper Loom](paper-loom/README.md): edit the over-under order of individual paper crossings.
