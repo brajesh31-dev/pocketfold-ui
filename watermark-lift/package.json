@@ -1,0 +1,25 @@
+{
+  "name": "@brajesh31-dev/watermark-lift",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Move a sheet of cotton paper into the light to reveal its maker\u2019s mark.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./engine": "./engine.mjs"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "engine.mjs",
+    "cotton-grain.webp",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
