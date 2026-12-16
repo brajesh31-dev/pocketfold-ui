@@ -1,3 +1,5 @@
+import './watermark-lift/index.js?edition=cards-02';
+import './carbon-duplex/index.js?edition=cards-02';
 import './foldout-stack/index.js?edition=photo-02';
 import './gatefold-proof/index.js?edition=cards-01';
 import './paper-loom/index.js?edition=studio-05';
@@ -31,7 +33,16 @@ document.querySelector('pk-paper-loom').addEventListener('paperloomchange',({det
  const count=value.filter((vertical,i)=>vertical!==((Math.floor(i/4)+i%4)%2===0)).length;
  document.querySelector('#loom-status').textContent=count?count+' '+(count===1?'crossing':'crossings')+' changed':'Plain weave';
 });
+document.querySelector('pk-watermark-lift').addEventListener('watermarkliftchange',({detail})=>{
+ document.querySelector('#watermark-lift-status').textContent=detail.value+'% into light'+(detail.visible?' · watermark visible':'');
+});
+document.querySelector('pk-carbon-duplex').addEventListener('carbonduplexchange',({detail})=>{
+ const n=detail.value.length;
+ document.querySelector('#carbon-duplex-status').textContent=n?n+' '+(n===1?'stroke':'strokes')+' transferred':'Blank sheet';
+});
 const componentPrompts={
+ 'watermark-lift':'Use the native slider to bring the sheet into the light and reveal its watermark. Preserve keyboard and touch support.',
+ 'carbon-duplex':'Transfer every mark on the original directly to the carbon sheet. Keep pointer input, keyboard drawing, and undo.' ,
  'foldout-stack':'Keep the folder anchored as its contents fan out. Support hover preview, click/tap to pin, keyboard activation, Escape to close, and reduced motion.',
  'gatefold-proof':'Make the two paper wings directly clickable and independently foldable. Support keyboard, touch, Escape to lay the proof flat, and reduced motion.',
  'paper-loom':'Let users change individual over-under crossings without resetting others. Support arrow-key navigation, touch, a reset action, and reduced motion.'
