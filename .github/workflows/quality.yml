@@ -23,3 +23,5 @@ jobs:
       - run: npm pack --dry-run ./foldout-stack
       - run: npm pack --dry-run ./gatefold-proof
       - run: npm pack --dry-run ./paper-loom
+      - run: npm pack --dry-run ./watermark-lift
+      - run: npm pack --dry-run ./carbon-duplex
