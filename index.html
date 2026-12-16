@@ -1,15 +1,15 @@
 <!doctype html><html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocketfold UI · The Studio Index</title>
-<meta name="description" content="Three tactile archive interactions in a light editorial layout: Foldout Stack, Gatefold Proof, and Paper Loom by Brajesh Kumar.">
+<meta name="description" content="Five interactive paper studies in a light editorial gallery by Brajesh Kumar.">
 <meta name="author" content="Brajesh Kumar"><meta name="theme-color" content="#f6f4ee">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css?edition=cards-01"></head>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css?edition=cards-02"></head>
 <body><a class="skip" href="#workbench">Skip to the component cards</a>
 <header class="header"><a class="wordmark" href="./">Pocketfold</a><nav aria-label="Primary"><a href="#workbench">Studies</a><a href="#notes">Notes</a><a href="https://github.com/brajesh31-dev/pocketfold-ui">Source</a></nav></header>
 <main>
 <section class="intro" aria-labelledby="page-title">
-  <div><p class="folio">Motion studies / No. 01–03</p><h1 id="page-title">The studio<br>index.</h1></div>
-  <div class="intro-copy"><p>Three tactile studies for a small material archive.</p><p>Open a folder, fold a paper proof, or weave a material sample.</p></div>
+  <div><p class="folio">Motion studies / No. 01–05</p><h1 id="page-title">The studio<br>index.</h1></div>
+  <div class="intro-copy"><p>Five tactile studies for a small material archive.</p><p>Open a folder, fold or weave paper, reveal a watermark, or draw through a carbon sheet.</p></div>
 </section>
 <section id="workbench" class="gallery" aria-label="Component cards">
  <article class="component-card component-card-feature" id="foldout-stack" aria-labelledby="foldout-stack-title">
@@ -72,6 +72,36 @@
    <textarea class="copy-fallback" aria-label="Text to copy" rows="3" hidden readonly></textarea>
   </div>
  </article>
+ <article class="component-card" id="watermark-lift" aria-labelledby="watermark-lift-title">
+  <header class="card-heading">
+   <div class="card-title"><span class="card-number" aria-hidden="true">04</span><h2 id="watermark-lift-title">Watermark Lift</h2></div>
+   <code>&lt;pk-watermark-lift&gt;</code>
+   <p>Move a sheet of cotton paper into the light to reveal its maker’s mark.</p>
+  </header>
+  <div class="card-preview"><pk-watermark-lift></pk-watermark-lift></div>
+  <div class="card-footer">
+   <div class="card-state"><span class="card-live">Live demo</span><span>Light: <output id="watermark-lift-status">0% into light</output></span></div>
+   <p>Drag the metal tab toward the light. You can also use the slider’s arrow keys.</p>
+   <div class="card-actions"><a href="watermark-lift/README.md">Docs</a><button type="button" data-copy="install">Copy install</button><button type="button" data-copy="prompt">Copy a prompt</button></div>
+   <div class="copy-feedback" aria-live="polite"></div>
+   <textarea class="copy-fallback" aria-label="Text to copy" rows="3" hidden readonly></textarea>
+  </div>
+ </article>
+ <article class="component-card" id="carbon-duplex" aria-labelledby="carbon-duplex-title">
+  <header class="card-heading">
+   <div class="card-title"><span class="card-number" aria-hidden="true">05</span><h2 id="carbon-duplex-title">Carbon Duplex</h2></div>
+   <code>&lt;pk-carbon-duplex&gt;</code>
+   <p>Draw on the top sheet and watch a blue carbon duplicate appear in sync.</p>
+  </header>
+  <div class="card-preview"><pk-carbon-duplex></pk-carbon-duplex></div>
+  <div class="card-footer">
+   <div class="card-state"><span class="card-live">Live demo</span><span>Value: <output id="carbon-duplex-status">Blank sheet</output></span></div>
+   <p>Draw on the original with a mouse or finger. With the pad focused, use the arrows to move and Space to start or finish a stroke.</p>
+   <div class="card-actions"><a href="carbon-duplex/README.md">Docs</a><button type="button" data-copy="install">Copy install</button><button type="button" data-copy="prompt">Copy a prompt</button></div>
+   <div class="copy-feedback" aria-live="polite"></div>
+   <textarea class="copy-fallback" aria-label="Text to copy" rows="3" hidden readonly></textarea>
+  </div>
+ </article>
 </section>
 <section class="notes" id="notes" aria-labelledby="notes-title">
  <figure class="detail-photo"><img src="assets/studio-detail.webp" width="1536" height="1024" loading="lazy" alt="Material study showing vellum and a ridged terracotta fragment on paper"><figcaption><span>Studio archive</span><span>Vellum, clay and paper</span></figcaption></figure>
@@ -81,5 +111,5 @@
 </section>
 </main>
 <footer><span>Pocketfold UI · Brajesh Kumar</span><a href="foldout-stack/README.md">Component API</a><a href="LICENSE">MIT</a><a href="llm.txt">LLM notes</a></footer>
-<script type="module" src="workbench.js?edition=cards-01"></script>
+<script type="module" src="workbench.js?edition=cards-02"></script>
 </body></html>
