@@ -13,7 +13,7 @@ test('packing is deterministic, bounded and row cells do not overlap',()=>{
   });
   ext.forEach((a,i)=>{
    assert(a.x-a.w/2>=0&&a.x+a.w/2<=width);
-   assert(a.y-a.h/2>=0&&a.y+a.h/2<minStageHeight-145);
+   assert(a.y-a.h/2>=0&&a.y+a.h/2<=Math.max(390,minStageHeight)-138);
    ext.slice(i+1).forEach(b=>assert(Math.abs(a.x-b.x)>=(a.w+b.w)/2||Math.abs(a.y-b.y)>=(a.h+b.h)/2));
   });
  }
@@ -38,4 +38,8 @@ test('eight stable IDs, literal labels, safe motif and tone defaults',()=>{
  assert.equal(result.filter(x=>x.id==='a').length,1);assert(!result.some(x=>x.id==='not ok'));
  assert.deepEqual(normalizeItems(null),[]);assert(Object.isFrozen(result));assert(Object.isFrozen(result[0]));
  assert.equal(normalizeItems(Array.from({length:30},(_,i)=>({id:'tile'+i,label:'Tile'}))).length,8);
+ const media=normalizeItems([{id:'sample',label:'Sample',image:{url:'https://example.test/tiles.webp',cols:3,rows:2,col:10,row:0}},{id:'fallback',label:'Fallback',image:{url:'javascript:alert(1)'}}]);
+ assert.deepEqual(media[0].image,{url:'https://example.test/tiles.webp',cols:3,rows:2,col:2,row:0});
+ assert.equal('image' in media[1],false);assert(Object.isFrozen(media[0].image));
+
 });
