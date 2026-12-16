@@ -25,3 +25,5 @@ jobs:
       - run: npm pack --dry-run ./paper-loom
       - run: npm pack --dry-run ./watermark-lift
       - run: npm pack --dry-run ./carbon-duplex
+      - run: npm pack --dry-run ./fiber-bend
+      - run: npm pack --dry-run ./folio-balance
