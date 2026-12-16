@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">Pocketfold editorial filing study</title><desc id="desc">Three geometric specimen tickets fan above an ivory folder on a drafting grid.</desc>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#d8dfd6" stroke-width="1"/></pattern><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#edece0"/></linearGradient><filter id="shadow" width="145%" height="150%" x="-22%" y="-20%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#243349" flood-opacity=".16"/></filter></defs>
+<path fill="#f0f2eb" d="M0 0h1200v660H0z"/><path fill="url(#grid)" d="M0 0h1200v660H0z"/>
+<path d="M54 61h31m-15-15V77m1044-16h31m-15-15v31M54 600h31m-15-15v31m1044-16h31m-15-15v31" stroke="#758b83" stroke-width="1.6"/>
+<text x="85" y="111" font-family="monospace" font-size="14" fill="#405c75" letter-spacing="4">POCKETFOLD / SPECIMEN 01</text>
+<path d="M78 562h1044" stroke="#98a79a" stroke-dasharray="3 5"/>
+<path fill="#d8e1d0" stroke="#99a991" stroke-width="2" d="M317 327q0-17 19-17h526q21 0 21 20v164H317z"/>
+<g opacity=".56" fill="none" stroke="#527096" stroke-dasharray="3 8"><path d="M514 372Q455 177 380 165M630 356Q628 173 617 134m87 242q74-144 117-168"/></g>
+<g transform="translate(348 200) rotate(-15)" filter="url(#shadow)"><rect width="151" height="167" rx="15" fill="#dceafa" stroke="#7c92a7"/><path d="M13 130h125" stroke="#7b94ad"/><circle cx="75" cy="69" r="10" fill="none" stroke="#284f79" stroke-width="3"/><ellipse cx="75" cy="69" rx="48" ry="21" transform="rotate(-26 75 69)" fill="none" stroke="#284f79" stroke-width="3"/><text x="13" y="150" font-family="monospace" font-size="11" letter-spacing="2" fill="#294983">ORBIT / 01</text></g>
+<g transform="translate(543 136) rotate(1)" filter="url(#shadow)"><rect width="149" height="172" rx="15" fill="#f5dfd1" stroke="#ba9380"/><path d="M23 111q51-69 102 0m-90 0q40-53 79 0m-69 0q29-40 58 0m-47 0q18-28 36 0" fill="none" stroke="#954d3f" stroke-width="3.5" stroke-linecap="round"/><path d="M13 135h123" stroke="#b68977"/><text x="13" y="154" font-family="monospace" font-size="11" letter-spacing="2" fill="#7d5240">RIB / 02</text></g>
+<g transform="translate(764 188) rotate(13)" filter="url(#shadow)"><rect width="151" height="165" rx="15" fill="#dae9dc" stroke="#749181"/><path d="M36 66V38h28m24 0h29v28m0 24v29H88m-24 0H36V90m21-12h39m-20-20v39" fill="none" stroke="#345e50" stroke-width="3.3" stroke-linecap="round"/><path d="M13 132h125" stroke="#739489"/><text x="13" y="152" font-family="monospace" font-size="11" letter-spacing="2" fill="#305a48">FRAME / 03</text></g>
+<path fill="url(#paper)" stroke="#9fae9e" stroke-width="2" filter="url(#shadow)" d="M303 357q0-21 24-21h177q20 0 35 17l28 30h299q25 0 25 24v99q0 26-25 26H329q-26 0-26-26z"/>
+<path d="M332 506h527" fill="none" stroke="#a9b5a6" stroke-dasharray="3 5"/>
+<text x="346" y="419" font-family="monospace" letter-spacing="4" font-size="12" fill="#365b83">FIELD INDEX / 01</text><text x="346" y="475" font-family="Georgia, serif" font-size="52" fill="#182331">Material studies</text><circle cx="832" cy="451" r="25" fill="#294983"/><path d="M821 451h22" stroke="#fffdf8" stroke-width="2.5"/>
+<text x="84" y="613" font-family="monospace" font-size="12" letter-spacing="3" fill="#536960">MOVEMENT STUDY / FIRST EDITION</text>
+</svg>
