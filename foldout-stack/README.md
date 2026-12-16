@@ -19,7 +19,7 @@ Copy the component folder into a project and load the module over HTTP.
 | presentation | tiles or chips; changes presentation without replacing data. |
 | trigger | hover allows temporary mouse preview; click disables hover preview. Both support activation. |
 | scatter | Decimal from 0 to 1; adjusts seeded spread character. |
-| items | Property accepting up to eight stable IDs and labels, with optional built-in motif and tone. |
+| items | Property accepting up to eight stable IDs and labels, with optional built-in motif and tone or a same-origin photo URL with an optional contact-sheet crop. |
 | open, value | Set the state silently from a host; read a frozen state snapshot. |
 | foldoutstackchange | Composed, bubbling event with current state and change source. |
 
